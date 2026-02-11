@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aynusha, will you be my Valentine?</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    .container {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        position: relative;
+        width: 400px;
+    }
+
+    h1 {
+        margin-bottom: 30px;
+    }
+
+    .button-wrapper {
+        position: relative;
+        height: 80px;
+    }
+
+    button {
+        position: absolute;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        font-weight: bold;
+        font-size: 20px;
+        padding: 15px 30px;
+    }
+
+    .yes {
+        background-color: #2ecc71;
+        color: white;
+        left: 40px;
+        z-index: 2;
+    }
+
+    .no {
+        background-color: #e74c3c;
+        color: white;
+        right: 40px;
+        z-index: 3;
+    }
+
+    .heart {
+        font-size: 60px;
+        animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+    <h1 id="question">Aynusha, will you be my Valentine? ❤️</h1>
+
+    <div class="button-wrapper">
+        <button class="yes" id="yesBtn">YES 💚</button>
+        <button class="no" id="noBtn">No 💔</button>
+    </div>
+</div>
+
+<script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const question = document.getElementById("question");
+    const box = document.getElementById("box");
+
+    let noClicks = 0;
+
+    const phrases = [
+        "Are you sure?🥺",
+        "Think twice!",
+        "Maybe think one more time?",
+    ];
+
+    noBtn.addEventListener("click", () => {
+        noClicks++;
+
+        // Увеличиваем зелёную
+        let yesScale = 1 + (noClicks * 0.25);
+        yesBtn.style.transform = `scale(${yesScale})`;
+
+        // Уменьшаем красную
+        let noScale = 1 - (noClicks * 0.15);
+        if (noScale > 0.2) {
+            noBtn.style.transform = `scale(${noScale})`;
+        }
+
+        // Опускаем красную под зелёную
+        noBtn.style.zIndex = 1;
+
+        // Смещаем красную ближе к зелёной
+        noBtn.style.right = (40 + noClicks * 20) + "px";
+
+        // Меняем текст
+        if (noClicks <= phrases.length) {
+            question.textContent = phrases[noClicks - 1];
+        }
+
+        // После 6 кликов почти полностью скрывается
+        if (noClicks > 6) {
+            noBtn.style.opacity = 0;
+            noBtn.style.pointerEvents = "none";
+        }
+    });
+
+    yesBtn.addEventListener("click", () => {
+        box.innerHTML = `
+            <h1>URAAAAAAAAA ❤️</h1>
+            <div class="heart">💖</div>
+            <p>I LOVE YOU SO MUUUCH</p>
+        `;
+    });
+</script>
+
+</body>
+</html>
